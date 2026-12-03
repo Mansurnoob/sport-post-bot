@@ -1,0 +1,24 @@
+# Render bepul tarifida xizmat 15 daqiqa bo'sh tursa "uxlaydi".
+# Shu workflow har 5 daqiqada health tekshiruviga ping yuborib, xizmatni uyg'oq tutadi.
+# Ping URL'i Render Dashboard'dagi xizmat manzili (https://<nom>.onrender.com).
+name: keep-alive-ping
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping health endpoint
+        run: |
+          URL="${{ vars.RENDER_URL }}"
+          if [ -z "$URL" ]; then
+            echo "RENDER_URL o'zgaruvchisi berilmagan, o'tkazib yuborilmoqda."
+            exit 0
+          fi
+          code=$(curl -s -o /dev/null -w "%{http_code}" "$URL/health" || echo "000")
+          echo "Health status: $code"
+          test "$code" = "200"
