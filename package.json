@@ -1,0 +1,31 @@
+{
+  "name": "sport-post-bot",
+  "version": "1.0.0",
+  "description": "Sport yangiliklarini Gemini yordamida o'zbekcha postga aylantirib, Telegram kanalga kuniga 3 marta joylaydigan bot",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "feeds": "node scripts/check-feeds.js",
+    "selftest": "node scripts/selftest.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "telegram",
+    "bot",
+    "gemini",
+    "sport",
+    "news"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@google/genai": "^3.7.0",
+    "dotenv": "^18.0.10",
+    "grammy": "^1.48.0",
+    "node-cron": "^4.6.0",
+    "rss-parser": "^3.13.0"
+  }
+}
